@@ -143,3 +143,15 @@ La suite actual deja una base valida para ampliar cobertura sobre otros caminos 
 ### Evidencia estructurada del escenario ejecutado
 
 - `target/serenity-reports/786efde285a9a6153374dc7d37e45a271f315f96ff0104c3e87529f7fee26033.json`
+
+# Anexos
+
+### Dashboard Serenity Resumen
+![alt text](./img/image.png)
+
+### Dashboard Serenity Test Results
+![alt text](./img/image-1.png)
+
+### Flujo de compra
+![alt text](./img/image-2.png)
+![alt text](./img/image-3.png)

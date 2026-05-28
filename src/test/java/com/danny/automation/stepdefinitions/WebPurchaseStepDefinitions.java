@@ -86,7 +86,8 @@ public class WebPurchaseStepDefinitions {
 
     private void clickButtonById(String buttonId, String errorMessage) {
         try {
-            WebElement button = new WebDriverWait(customer().abilityTo(BrowseTheWeb.class).getDriver(), Duration.ofSeconds(10))
+            WebElement button = new WebDriverWait(customer().abilityTo(BrowseTheWeb.class).getDriver(),
+                    Duration.ofSeconds(10))
                     .until(ExpectedConditions.elementToBeClickable(org.openqa.selenium.By.id(buttonId)));
             button.click();
         } catch (Exception e) {
@@ -96,7 +97,8 @@ public class WebPurchaseStepDefinitions {
 
     private void ensureCheckboxChecked(String cssSelector, String errorMessage) {
         try {
-            WebElement checkbox = new WebDriverWait(customer().abilityTo(BrowseTheWeb.class).getDriver(), Duration.ofSeconds(10))
+            WebElement checkbox = new WebDriverWait(customer().abilityTo(BrowseTheWeb.class).getDriver(),
+                    Duration.ofSeconds(10))
                     .until(ExpectedConditions.elementToBeClickable(org.openqa.selenium.By.cssSelector(cssSelector)));
             if (!checkbox.isSelected()) {
                 checkbox.click();
@@ -197,9 +199,10 @@ public class WebPurchaseStepDefinitions {
             new WebDriverWait(driver, Duration.ofSeconds(10))
                     .until(ExpectedConditions.or(
                             ExpectedConditions.elementToBeClickable(org.openqa.selenium.By.id("button-guest-shipping")),
-                            ExpectedConditions.elementToBeClickable(org.openqa.selenium.By.id("button-shipping-method")),
-                            ExpectedConditions.elementToBeClickable(org.openqa.selenium.By.id("button-payment-method"))
-                    ));
+                            ExpectedConditions
+                                    .elementToBeClickable(org.openqa.selenium.By.id("button-shipping-method")),
+                            ExpectedConditions
+                                    .elementToBeClickable(org.openqa.selenium.By.id("button-payment-method"))));
             var guestShippingList = driver.findElements(org.openqa.selenium.By.id("button-guest-shipping"));
             if (!guestShippingList.isEmpty() && guestShippingList.get(0).isDisplayed()) {
                 guestShippingList.get(0).click();
@@ -222,9 +225,10 @@ public class WebPurchaseStepDefinitions {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(10))
                     .until(ExpectedConditions.or(
-                            ExpectedConditions.elementToBeClickable(org.openqa.selenium.By.id("button-shipping-method")),
-                            ExpectedConditions.elementToBeClickable(org.openqa.selenium.By.id("button-payment-method"))
-                    ));
+                            ExpectedConditions
+                                    .elementToBeClickable(org.openqa.selenium.By.id("button-shipping-method")),
+                            ExpectedConditions
+                                    .elementToBeClickable(org.openqa.selenium.By.id("button-payment-method"))));
             var shippingMethodList = driver.findElements(org.openqa.selenium.By.id("button-shipping-method"));
             if (!shippingMethodList.isEmpty() && shippingMethodList.get(0).isDisplayed()) {
                 shippingMethodList.get(0).click();
@@ -279,7 +283,8 @@ public class WebPurchaseStepDefinitions {
     @When("the customer clicks continue from checkout options")
     public void theCustomerClicksContinueFromCheckoutOptions() {
         clickButtonById("button-account", "Failed to click continue from checkout options");
-        waitForVisible(CheckoutPageTargets.BILLING_FIRSTNAME, "Billing details section did not display after checkout options");
+        waitForVisible(CheckoutPageTargets.BILLING_FIRSTNAME,
+                "Billing details section did not display after checkout options");
     }
 
     @When("the customer fills in the billing details with:")
@@ -292,6 +297,7 @@ public class WebPurchaseStepDefinitions {
         Target WARNING_MESSAGE = Target.the("warning message for terms and conditions")
                 .located(org.openqa.selenium.By.cssSelector(".alert-danger"));
         waitForVisible(WARNING_MESSAGE, "Warning message did not display");
-        customer().should(seeThat(net.serenitybdd.screenplay.questions.Text.of(WARNING_MESSAGE), containsString("Warning: You must agree to the Terms & Conditions!")));
+        customer().should(seeThat(net.serenitybdd.screenplay.questions.Text.of(WARNING_MESSAGE),
+                containsString("Warning: You must agree to the Terms & Conditions!")));
     }
 }
